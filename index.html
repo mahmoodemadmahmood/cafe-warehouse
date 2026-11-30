@@ -973,7 +973,8 @@
             </div>
         </div>
     </div>
-        <script type="module">
+
+    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getFirestore,
@@ -985,6 +986,10 @@
 
         const LOCAL_BACKUP_KEY = 'cafe_warehouse_cloud_cache_v1';
         const CLOUD_DOC_PATH = ['warehouse_state', 'main_store'];
+
+        // الموظف المسموح له بعملية الإضافة (+) فقط
+        const ALLOWED_ADD_EMPLOYEES = ["علي خضير فرعين"];
+        const ADD_RESTRICTED_MESSAGE = "الإضافة متاحة فقط لمسؤول الشفت: علي خضير فرعين";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAeLExYbkJ616KzIYlBklpZaR9hdKxkrYc",
@@ -1175,6 +1180,12 @@
                 .replace(/ئ/g, 'ي')
                 .replace(/\s+/g, ' ')
                 .trim();
+        }
+
+        function canEmployeeAddStock(employeeName) {
+            const normInput = normalizeArabicSearch(employeeName);
+            if (!normInput) return false;
+            return ALLOWED_ADD_EMPLOYEES.some(allowed => normalizeArabicSearch(allowed) === normInput);
         }
 
         function parseCleanNumber(rawVal) {
@@ -1467,6 +1478,7 @@
                 sessionStorage.setItem('cafe_staff_name', staffName);
                 sessionStorage.setItem('cafe_staff_shift', shift);
             } catch (_) {}
+            renderInventoryGrid();
         }
 
         function loadStaffPreferences() {
@@ -1632,6 +1644,9 @@
             const grid = document.getElementById('inventory-grid');
             if (!searchInput || !grid) return;
 
+            const currentStaffName = document.getElementById('staff-name-input')?.value.trim() || '';
+            const addAllowedNow = canEmployeeAddStock(currentStaffName);
+
             const rawQuery = searchInput.value.trim();
             const normalizedQuery = normalizeArabicSearch(rawQuery);
 
@@ -1714,6 +1729,10 @@
                     statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700">متوفر</span>`;
                 }
 
+                const addBtnClass = addAllowedNow
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer'
+                    : 'bg-slate-200 text-slate-500 cursor-not-allowed opacity-80';
+
                 return `
                     <div class="bg-white rounded-2xl p-3.5 shadow-xs border ${cardBorder} flex flex-col justify-between">
                         <div>
@@ -1745,8 +1764,9 @@
                                     <span>سحب (-)</span>
                                 </button>
                                 <button type="button" onclick="openTransactionModal('${item.id}', 'add')"
-                                    class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
-                                    <i class="fa-solid fa-plus"></i>
+                                    title="${addAllowedNow ? 'إضافة وارد للمخزن' : ADD_RESTRICTED_MESSAGE}"
+                                    class="py-2.5 px-3 ${addBtnClass} rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition">
+                                    <i class="fa-solid ${addAllowedNow ? 'fa-plus' : 'fa-lock'}"></i>
                                     <span>إضافة (+)</span>
                                 </button>
                             </div>
@@ -1761,6 +1781,11 @@
             if (!staffName) {
                 showToast("اكتب اسم الموظف في أعلى الشاشة أولاً!", "warning");
                 document.getElementById('staff-name-input').focus();
+                return;
+            }
+
+            if (type === 'add' && !canEmployeeAddStock(staffName)) {
+                showToast(ADD_RESTRICTED_MESSAGE, "error");
                 return;
             }
 
@@ -1818,6 +1843,13 @@
         }
 
         function proceedToConfirmation() {
+            const staffName = document.getElementById('staff-name-input').value.trim();
+            if (activeTx.type === 'add' && !canEmployeeAddStock(staffName)) {
+                document.getElementById('tx-error-text').textContent = ADD_RESTRICTED_MESSAGE;
+                document.getElementById('tx-error-box').classList.remove('hidden');
+                return;
+            }
+
             const item = itemsList.find(i => i.id === activeTx.itemId);
             if (!item) return;
 
@@ -1844,7 +1876,6 @@
                 ? roundQty(currentStock - activeTx.qty)
                 : roundQty(currentStock + activeTx.qty);
 
-            const staffName = document.getElementById('staff-name-input').value.trim();
             const shift = document.getElementById('shift-select').value;
 
             const typeBadge = document.getElementById('confirm-type-text');
@@ -1875,6 +1906,13 @@
         }
 
         async function executeConfirmedTransaction() {
+            const staffName = document.getElementById('staff-name-input').value.trim();
+            if (activeTx.type === 'add' && !canEmployeeAddStock(staffName)) {
+                showToast(ADD_RESTRICTED_MESSAGE, "error");
+                closeTransactionModal();
+                return;
+            }
+
             const item = itemsList.find(i => i.id === activeTx.itemId);
             if (!item) return;
 
@@ -1884,7 +1922,6 @@
                 ? roundQty(currentStock - qty)
                 : roundQty(currentStock + qty);
 
-            const staffName = document.getElementById('staff-name-input').value.trim();
             const shift = document.getElementById('shift-select').value;
             const now = Date.now();
             const dateStr = getTodayDateString(0);
@@ -3046,5 +3083,3 @@
     </script>
 </body>
 </html>
-
-    
