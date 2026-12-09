@@ -119,23 +119,18 @@
                     </div>
                 </div>
 
-                <!-- بيانات الموظف والشفت الحالي + عداد تنبيهات السحب -->
+                <!-- بيانات الموظف والشفت الحالي -->
                 <div class="flex items-center gap-2 bg-crimson-950/55 p-1.5 rounded-2xl border border-white/15">
                     <div class="flex items-center gap-1.5 flex-1">
                         <i class="fa-solid fa-user-check text-crimson-200 text-xs mr-1.5"></i>
                         <input type="text" id="staff-name-input" oninput="saveStaffPreferences()" placeholder="اكتب اسم الموظف..."
-                            class="bg-white/10 text-white placeholder-crimson-200/70 text-xs sm:text-sm rounded-xl px-2.5 py-1.5 border border-white/15 focus:outline-none focus:border-white w-full sm:w-40 font-bold">
+                            class="bg-white/10 text-white placeholder-crimson-200/70 text-xs sm:text-sm rounded-xl px-2.5 py-1.5 border border-white/15 focus:outline-none focus:border-white w-full sm:w-44 font-bold">
                     </div>
                     <select id="shift-select" onchange="saveStaffPreferences()"
                         class="bg-white/15 text-white text-xs sm:text-sm rounded-xl px-2.5 py-1.5 border border-white/15 focus:outline-none focus:border-white font-bold cursor-pointer">
                         <option value="صباحي" class="text-slate-900">☀️ صباحي</option>
                         <option value="مسائي" class="text-slate-900">🌙 مسائي</option>
                     </select>
-                    <button type="button" onclick="openWithdrawAlertsDrawer()" title="تنبيهات السحب المباشر"
-                        class="relative px-2.5 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
-                        <i class="fa-solid fa-bell"></i>
-                        <span id="unread-withdraw-badge" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span>
-                    </button>
                 </div>
             </div>
 
@@ -154,7 +149,7 @@
                 <button type="button" onclick="switchTab('logs')" id="tab-btn-logs"
                     class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all text-white/95 hover:bg-white/15 cursor-pointer">
                     <i class="fa-solid fa-clock-rotate-left"></i>
-                    <span>3. سجل الحركات والتنبيهات</span>
+                    <span>3. سجل الحركات</span>
                 </button>
                 <button type="button" onclick="switchTab('analytics')" id="tab-btn-analytics"
                     class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all text-white/95 hover:bg-white/15 cursor-pointer">
@@ -169,6 +164,27 @@
             </nav>
         </div>
     </header>
+
+    <!-- صندوق الموافقات الخاص بـ محمود عماد (يظهر فقط عند كتابة اسمه) -->
+    <div id="mahmoud-approvals-box" class="hidden max-w-7xl w-full mx-auto px-2.5 sm:px-6 pt-3">
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-sm font-extrabold">
+                        <i class="fa-solid fa-clipboard-user"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-xs sm:text-sm font-extrabold text-amber-950">موافقات السحب — محمود عماد</h2>
+                        <p class="text-[11px] font-bold text-amber-800">الكمية لا تُخصم من المتبقي إلا بعد موافقتك</p>
+                    </div>
+                </div>
+                <span id="pending-approvals-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-crimson-700 text-white">
+                    0 بانتظار الموافقة
+                </span>
+            </div>
+            <div id="pending-approvals-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+    </div>
 
     <!-- المحتوى الرئيسي -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 py-4">
@@ -328,35 +344,8 @@
             </div>
         </section>
 
-        <!-- التبويب 3: سجل الحركات وتنبيهات السحب المباشر -->
+        <!-- التبويب 3: سجل الحركات -->
         <section id="view-logs" class="tab-view hidden space-y-4">
-            <!-- مركز تنبيهات السحب الفوري داخل النظام -->
-            <div id="withdraw-alerts-panel" class="bg-amber-50/80 rounded-2xl shadow-xs border border-amber-300 overflow-hidden">
-                <div class="p-3.5 bg-amber-100/90 border-b border-amber-300 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-bell text-amber-800"></i>
-                        <h3 class="text-sm font-extrabold text-amber-950">تنبيهات السحب المباشر داخل النظام</h3>
-                        <span id="panel-unread-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-crimson-700 text-white">0 جديد</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="toggleAlertSound()" id="toggle-sound-btn"
-                            class="px-2.5 py-1.5 bg-white hover:bg-amber-50 text-amber-950 border border-amber-300 rounded-xl text-xs font-extrabold flex items-center gap-1 cursor-pointer">
-                            <i id="sound-status-icon" class="fa-solid fa-volume-high"></i>
-                            <span id="sound-status-text">الصوت مفعل</span>
-                        </button>
-                        <button type="button" onclick="markAllWithdrawAlertsRead()"
-                            class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold cursor-pointer">
-                            تعليم الكل كمقروء
-                        </button>
-                        <button type="button" onclick="clearWithdrawAlerts()"
-                            class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-extrabold cursor-pointer">
-                            مسح التنبيهات
-                        </button>
-                    </div>
-                </div>
-                <div id="withdraw-alerts-list" class="p-3 space-y-2 max-h-60 overflow-y-auto"></div>
-            </div>
-
             <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
                 <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div>
@@ -426,7 +415,7 @@
                 <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200 shadow-xs">
                     <span class="text-[11px] font-bold text-amber-800 block">مواد متبقيها صفر (نافدة)</span>
                     <span id="stat-zero-items" class="text-2xl font-extrabold text-amber-900 mt-1 block">0</span>
-                    <span class="text-[11px] font-bold text-amber-700 mt-0.5 block">من أصل <span id="stat-total-items-of">136</span> مادة</span>
+                    <span id="stat-total-items-of-wrap" class="text-[11px] font-bold text-amber-700 mt-0.5 block">من أصل <span id="stat-total-items-of">136</span> مادة</span>
                 </div>
                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
                     <span class="text-[11px] font-bold text-slate-500 block">المواد المتوفرة حالياً</span>
@@ -543,25 +532,6 @@
                         <button type="button" onclick="lockAdminPanel()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
                             <i class="fa-solid fa-lock"></i>
                             <span>قفل</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- إعداد اختياري لرابط بوابة SMS / Webhook (بدون توقف عند انعدام الرصيد) -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-slate-800">
-                            <i class="fa-solid fa-tower-broadcast text-crimson-700 ml-1"></i>
-                            ربط اختياري مع بوابة SMS / Webhook عند السحب (يعمل بصمت إذا ماكو رصيد أو فشل الإرسال)
-                        </span>
-                        <span class="text-[10px] font-bold text-slate-500">الإشعار داخل النظام شغال تلقائياً بدون رصيد</span>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="url" id="sms-webhook-input" placeholder="https://example.com/sms-webhook (اختياري)"
-                            class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-crimson-600">
-                        <button type="button" onclick="saveAlertSettings()"
-                            class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-extrabold cursor-pointer">
-                            حفظ إعداد الإشعار
                         </button>
                     </div>
                 </div>
@@ -748,7 +718,7 @@
                         <i class="fa-solid fa-triangle-exclamation"></i>
                     </div>
                     <h4 class="text-lg font-extrabold text-slate-900">تأكيد الكمية قبل الحفظ</h4>
-                    <p class="text-xs text-slate-500">تأكد من الرقم المدخل قبل اعتماد الحركة</p>
+                    <p id="confirm-subtitle-text" class="text-xs text-slate-500">تأكد من الرقم المدخل قبل اعتماد الحركة</p>
                 </div>
 
                 <div class="bg-slate-50 border-2 border-crimson-200 rounded-2xl p-4 space-y-2.5 text-sm">
@@ -780,7 +750,7 @@
                     <button type="button" onclick="executeConfirmedTransaction()" id="confirm-submit-btn"
                         class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
                         <i class="fa-solid fa-check-double"></i>
-                        <span>تأكيد وحفظ</span>
+                        <span id="confirm-submit-label">تأكيد وحفظ</span>
                     </button>
                     <button type="button" onclick="backToTxInput()"
                         class="px-4 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold rounded-xl transition cursor-pointer">
@@ -1041,6 +1011,7 @@
         // الموظف المسموح له بعملية الإضافة (+) فقط
         const ALLOWED_ADD_EMPLOYEES = ["علي خضير فرعين","محمود عماد"];
         const ADD_RESTRICTED_MESSAGE = "الإضافة فقط للمسؤولين المعتمدين";
+        const APPROVER_NAME = "محمود عماد";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAeLExYbkJ616KzIYlBklpZaR9hdKxkrYc",
@@ -1233,6 +1204,10 @@
                 .trim();
         }
 
+        function isMahmoudApprover(name) {
+            return normalizeArabicSearch(name) === normalizeArabicSearch(APPROVER_NAME);
+        }
+
         function canEmployeeAddStock(employeeName) {
             const normInput = normalizeArabicSearch(employeeName);
             if (!normInput) return false;
@@ -1340,8 +1315,7 @@
                     orderIndex: idx + 1
                 })),
                 logs: [],
-                withdrawAlerts: [],
-                smsWebhookUrl: "",
+                pendingWithdraws: [],
                 adminPin: "1960",
                 updatedAt: Date.now()
             };
@@ -1359,8 +1333,7 @@
                     orderIndex: it.orderIndex || (idx + 1)
                 })),
                 logs: Array.isArray(raw.logs) ? raw.logs.slice(0, 600) : [],
-                withdrawAlerts: Array.isArray(raw.withdrawAlerts) ? raw.withdrawAlerts.slice(0, 200) : [],
-                smsWebhookUrl: typeof raw.smsWebhookUrl === 'string' ? raw.smsWebhookUrl.trim() : "",
+                pendingWithdraws: Array.isArray(raw.pendingWithdraws) ? raw.pendingWithdraws.slice(0, 200) : [],
                 adminPin: normalizeDigits(raw.adminPin || "1960"),
                 updatedAt: Number(raw.updatedAt) || Date.now()
             };
@@ -1379,15 +1352,10 @@
         let itemsList = [];
         let deletedItemsList = [];
         let logsList = [];
-        let withdrawAlertsList = [];
+        let pendingWithdrawsList = [];
         let adminPin = normalizeDigits(memoryState.adminPin || "1960");
         let isAdminUnlocked = false;
         try { isAdminUnlocked = sessionStorage.getItem('cafe_admin_unlocked') === 'true'; } catch (_) {}
-        let alertSoundEnabled = true;
-        try {
-            const savedSound = localStorage.getItem('cafe_withdraw_sound_enabled');
-            if (savedSound !== null) alertSoundEnabled = savedSound === 'true';
-        } catch (_) {}
 
         let selectedCategory = "all";
         let analyticsRange = "week";
@@ -1401,126 +1369,12 @@
         let computedReportRows = [];
         let isSavingToCloud = false;
 
-        function playAlertBeep() {
-            if (!alertSoundEnabled) return;
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(880, ctx.currentTime);
-                gain.gain.setValueAtTime(0.08, ctx.currentTime);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.16);
-                setTimeout(() => ctx.close().catch(() => {}), 250);
-            } catch (_) {}
-        }
-
-        function updateAlertSoundButtonUi() {
-            const icon = document.getElementById('sound-status-icon');
-            const text = document.getElementById('sound-status-text');
-            if (!icon || !text) return;
-            if (alertSoundEnabled) {
-                icon.className = 'fa-solid fa-volume-high';
-                text.textContent = 'الصوت مفعل';
-            } else {
-                icon.className = 'fa-solid fa-volume-xmark';
-                text.textContent = 'الصوت مكتوم';
-            }
-        }
-
-        function toggleAlertSound() {
-            alertSoundEnabled = !alertSoundEnabled;
-            try { localStorage.setItem('cafe_withdraw_sound_enabled', String(alertSoundEnabled)); } catch (_) {}
-            updateAlertSoundButtonUi();
-            showToast(alertSoundEnabled ? "تم تفعيل صوت تنبيه السحب" : "تم كتم صوت تنبيه السحب", "info");
-        }
-
-        function openWithdrawAlertsDrawer() {
-            switchTab('logs');
-            const panel = document.getElementById('withdraw-alerts-panel');
-            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        async function markAllWithdrawAlertsRead() {
-            memoryState.withdrawAlerts.forEach(a => { a.read = true; });
-            await saveAndSyncState();
-        }
-
-        async function clearWithdrawAlerts() {
-            memoryState.withdrawAlerts = [];
-            await saveAndSyncState();
-            showToast("تم مسح قائمة تنبيهات السحب", "info");
-        }
-
-        function renderWithdrawAlertsPanel() {
-            const unreadCount = withdrawAlertsList.filter(a => !a.read).length;
-            const badge = document.getElementById('unread-withdraw-badge');
-            const panelBadge = document.getElementById('panel-unread-badge');
-            if (badge) badge.textContent = unreadCount;
-            if (panelBadge) panelBadge.textContent = `${unreadCount} جديد`;
-
-            const container = document.getElementById('withdraw-alerts-list');
-            if (!container) return;
-
-            if (withdrawAlertsList.length === 0) {
-                container.innerHTML = `<p class="text-center text-xs font-bold text-amber-900/70 py-3">لا توجد تنبيهات سحب مسجلة حالياً.</p>`;
-                return;
-            }
-
-            container.innerHTML = withdrawAlertsList.slice(0, 30).map(alert => `
-                <div class="p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs ${alert.read ? 'bg-white border-amber-200/70 opacity-80' : 'bg-white border-crimson-300 shadow-2xs'}">
-                    <div class="space-y-0.5">
-                        <div class="font-extrabold text-slate-900 flex items-center gap-1.5">
-                            ${!alert.read ? '<span class="w-2 h-2 rounded-full bg-crimson-600 inline-block"></span>' : ''}
-                            <span>سحب ${formatNumber(alert.qty)} ${escapeHtml(alert.unit)} من (${escapeHtml(alert.itemName)})</span>
-                        </div>
-                        <div class="text-[11px] font-bold text-slate-600">
-                            الموظف: <span class="text-crimson-800">${escapeHtml(alert.staffName)}</span> (${escapeHtml(alert.shift)}) • المتبقي: <span class="text-emerald-800">${formatNumber(alert.afterStock)}</span>
-                        </div>
-                    </div>
-                    <span class="text-[10px] font-bold text-slate-400 whitespace-nowrap">${formatDateTimeArabic(alert.timestamp)}</span>
-                </div>
-            `).join('');
-        }
-
-        async function triggerOptionalWebhookSilent(alertPayload) {
-            const url = (memoryState.smsWebhookUrl || '').trim();
-            if (!url) return;
-            try {
-                await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        event: 'warehouse_withdraw',
-                        message: `سحب ${formatNumber(alertPayload.qty)} ${alertPayload.unit} من ${alertPayload.itemName} بواسطة ${alertPayload.staffName} (${alertPayload.shift}). المتبقي: ${formatNumber(alertPayload.afterStock)}`,
-                        data: alertPayload
-                    })
-                });
-            } catch (_) {
-                // تجاهل فشل الإرسال أو عدم وجود رصيد بهدوء تام دون تعطيل العملية
-            }
-        }
-
-        async function saveAlertSettings() {
-            if (!isAdminUnlocked) return;
-            const input = document.getElementById('sms-webhook-input');
-            memoryState.smsWebhookUrl = input ? input.value.trim() : '';
-            showToast("تم حفظ إعداد التنبيه بنجاح", "success");
-            await saveAndSyncState();
-        }
-
         function persistLocalCache() {
             try {
                 localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({
                     items: memoryState.items,
                     logs: memoryState.logs.slice(0, 600),
-                    withdrawAlerts: (memoryState.withdrawAlerts || []).slice(0, 200),
-                    smsWebhookUrl: memoryState.smsWebhookUrl || '',
+                    pendingWithdraws: (memoryState.pendingWithdraws || []).slice(0, 200),
                     adminPin: memoryState.adminPin,
                     updatedAt: memoryState.updatedAt || Date.now()
                 }));
@@ -1534,7 +1388,7 @@
         async function saveAndSyncState() {
             memoryState.updatedAt = Date.now();
             memoryState.logs = (memoryState.logs || []).slice(0, 600);
-            memoryState.withdrawAlerts = (memoryState.withdrawAlerts || []).slice(0, 200);
+            memoryState.pendingWithdraws = (memoryState.pendingWithdraws || []).slice(0, 200);
             persistLocalCache();
             applyInMemorySnapshot();
 
@@ -1544,8 +1398,7 @@
                 await setDoc(storeDocRef, {
                     items: memoryState.items,
                     logs: memoryState.logs,
-                    withdrawAlerts: memoryState.withdrawAlerts,
-                    smsWebhookUrl: memoryState.smsWebhookUrl || '',
+                    pendingWithdraws: memoryState.pendingWithdraws,
                     adminPin: memoryState.adminPin,
                     updatedAt: memoryState.updatedAt
                 });
@@ -1619,6 +1472,112 @@
             };
         }
 
+        function renderMahmoudApprovalsBox() {
+            const currentName = document.getElementById('staff-name-input')?.value.trim() || '';
+            const box = document.getElementById('mahmoud-approvals-box');
+            const badge = document.getElementById('pending-approvals-badge');
+            const listEl = document.getElementById('pending-approvals-list');
+            if (!box || !badge || !listEl) return;
+
+            if (!isMahmoudApprover(currentName)) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            box.classList.remove('hidden');
+            badge.textContent = `${pendingWithdrawsList.length} بانتظار الموافقة`;
+
+            if (pendingWithdrawsList.length === 0) {
+                listEl.innerHTML = `<p class="text-xs font-bold text-amber-900/70 py-2">لا توجد طلبات سحب معلقة حالياً.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = pendingWithdrawsList.map(req => {
+                const liveItem = itemsList.find(i => i.id === req.itemId);
+                const liveStock = liveItem ? roundQty(liveItem.stock || 0) : 0;
+                return `
+                    <div class="bg-white border border-amber-200 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <div class="space-y-0.5">
+                            <div class="font-extrabold text-slate-900">
+                                ${escapeHtml(req.itemName)} — <span class="text-crimson-700">${formatNumber(req.qty)} ${escapeHtml(req.unit)}</span>
+                            </div>
+                            <div class="text-[11px] font-bold text-slate-600">
+                                طلب بواسطة: <span class="text-slate-900">${escapeHtml(req.staffName)}</span> (${escapeHtml(req.shift || '')}) • المتبقي الحالي: <span class="text-emerald-800">${formatNumber(liveStock)}</span> • ${formatDateTimeArabic(req.timestamp)}
+                            </div>
+                            ${req.note ? `<div class="text-[11px] text-slate-500">ملاحظة: ${escapeHtml(req.note)}</div>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="approveWithdrawRequest('${req.id}')"
+                                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold cursor-pointer">
+                                موافقة وخصم
+                            </button>
+                            <button type="button" onclick="rejectWithdrawRequest('${req.id}')"
+                                class="px-3 py-1.5 bg-crimson-700 hover:bg-crimson-800 text-white rounded-xl text-xs font-extrabold cursor-pointer">
+                                رفض
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function approveWithdrawRequest(reqId) {
+            const idx = (memoryState.pendingWithdraws || []).findIndex(r => r.id === reqId);
+            if (idx === -1) return;
+
+            const req = memoryState.pendingWithdraws[idx];
+            const memItem = memoryState.items.find(m => m.id === req.itemId && m.deleted !== true);
+            if (!memItem) {
+                showToast("المادة غير موجودة في المخزن", "error");
+                return;
+            }
+
+            const currentStock = roundQty(memItem.stock || 0);
+            const qty = roundQty(req.qty || 0);
+            if (qty <= 0 || qty > currentStock) {
+                showToast(`الكمية المطلوبة (${formatNumber(qty)}) أكبر من المتبقي الحالي (${formatNumber(currentStock)})`, "error");
+                return;
+            }
+
+            const newStock = roundQty(currentStock - qty);
+            const now = Date.now();
+            const approver = document.getElementById('staff-name-input')?.value.trim() || APPROVER_NAME;
+
+            memItem.stock = newStock;
+            memoryState.pendingWithdraws.splice(idx, 1);
+
+            memoryState.logs.unshift({
+                id: `log_${now}_${Math.random().toString(36).slice(2, 6)}`,
+                itemId: memItem.id,
+                itemName: memItem.name,
+                category: memItem.category,
+                unit: memItem.unit,
+                type: 'withdraw',
+                qty,
+                beforeStock: currentStock,
+                afterStock: newStock,
+                staffName: req.staffName,
+                shift: req.shift,
+                note: req.note ? `${req.note} | وافق عليها: ${approver}` : `وافق عليها: ${approver}`,
+                timestamp: now,
+                dateStr: getTodayDateString(0)
+            });
+
+            showToast(`تمت الموافقة وخصم ${formatNumber(qty)} ${escapeHtml(memItem.unit)} من (${escapeHtml(memItem.name)})`, "success");
+            await saveAndSyncState();
+        }
+
+        async function rejectWithdrawRequest(reqId) {
+            const idx = (memoryState.pendingWithdraws || []).findIndex(r => r.id === reqId);
+            if (idx === -1) return;
+
+            const req = memoryState.pendingWithdraws[idx];
+            memoryState.pendingWithdraws.splice(idx, 1);
+
+            showToast(`تم رفض طلب سحب (${escapeHtml(req.itemName)}) ولم يُخصم من العدد`, "info");
+            await saveAndSyncState();
+        }
+
         function applyInMemorySnapshot() {
             allItemsRaw = memoryState.items.map(i => ({ ...i }));
             allItemsRaw.sort((a, b) => (a.orderIndex || 999) - (b.orderIndex || 999));
@@ -1626,13 +1585,8 @@
             itemsList = allItemsRaw.filter(i => i.deleted !== true);
             deletedItemsList = allItemsRaw.filter(i => i.deleted === true);
             logsList = [...memoryState.logs].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            withdrawAlertsList = [...(memoryState.withdrawAlerts || [])].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            pendingWithdrawsList = [...(memoryState.pendingWithdraws || [])].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
             adminPin = normalizeDigits(memoryState.adminPin || "1960");
-
-            const webhookInput = document.getElementById('sms-webhook-input');
-            if (webhookInput && document.activeElement !== webhookInput) {
-                webhookInput.value = memoryState.smsWebhookUrl || '';
-            }
 
             persistLocalCache();
 
@@ -1644,10 +1598,10 @@
                 summaryEl.textContent = `المواد النشطة: ${itemsList.length} • المحذوفات: ${deletedItemsList.length} • الحركات: ${logsList.length}`;
             }
 
+            renderMahmoudApprovalsBox();
             populateCategoryFilters();
             renderInventoryGrid();
             renderPeriodReport();
-            renderWithdrawAlertsPanel();
             renderLogsTable();
             renderAnalyticsTab();
 
@@ -1665,6 +1619,7 @@
                 sessionStorage.setItem('cafe_staff_name', staffName);
                 sessionStorage.setItem('cafe_staff_shift', shift);
             } catch (_) {}
+            renderMahmoudApprovalsBox();
             renderInventoryGrid();
         }
 
@@ -1691,10 +1646,7 @@
             activeBtn.classList.add('bg-white', 'text-crimson-800', 'shadow-md');
 
             if (tabName === 'report') renderPeriodReport();
-            if (tabName === 'logs') {
-                renderWithdrawAlertsPanel();
-                renderLogsTable();
-            }
+            if (tabName === 'logs') renderLogsTable();
             if (tabName === 'analytics') renderAnalyticsTab();
             if (tabName === 'admin') syncAdminUiState();
         }
@@ -1990,7 +1942,7 @@
 
             if (type === 'withdraw') {
                 header.className = 'p-4 text-white flex items-center justify-between bg-crimson-700';
-                title.textContent = 'تسجيل سحب من المخزن (-)';
+                title.textContent = 'طلب سحب من المخزن (-)';
                 icon.className = 'fa-solid fa-minus-circle text-lg';
             } else {
                 header.className = 'p-4 text-white flex items-center justify-between bg-emerald-600';
@@ -2070,14 +2022,21 @@
 
             const typeBadge = document.getElementById('confirm-type-text');
             const badgeIcon = document.getElementById('confirm-badge-icon');
+            const subtitleEl = document.getElementById('confirm-subtitle-text');
+            const submitLabel = document.getElementById('confirm-submit-label');
+
             if (activeTx.type === 'withdraw') {
-                typeBadge.textContent = "سحب (-)";
-                typeBadge.className = "font-extrabold text-crimson-700 px-2.5 py-0.5 rounded-lg bg-crimson-100";
-                badgeIcon.className = "w-14 h-14 rounded-full bg-crimson-100 text-crimson-700 flex items-center justify-center text-2xl mx-auto mb-2";
+                typeBadge.textContent = "طلب سحب (بانتظار الموافقة)";
+                typeBadge.className = "font-extrabold text-amber-800 px-2.5 py-0.5 rounded-lg bg-amber-100";
+                badgeIcon.className = "w-14 h-14 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mx-auto mb-2";
+                subtitleEl.textContent = "لن ينقص المتبقي الآن؛ سيُخصم بعد موافقة محمود عماد";
+                submitLabel.textContent = "إرسال طلب السحب";
             } else {
                 typeBadge.textContent = "إضافة (+)";
                 typeBadge.className = "font-extrabold text-emerald-700 px-2.5 py-0.5 rounded-lg bg-emerald-100";
                 badgeIcon.className = "w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-2";
+                subtitleEl.textContent = "تأكد من الرقم المدخل قبل اعتماد الحركة";
+                submitLabel.textContent = "تأكيد وحفظ";
             }
 
             document.getElementById('confirm-item-name').textContent = item.name;
@@ -2108,14 +2067,35 @@
 
             const currentStock = roundQty(item.stock || 0);
             const qty = roundQty(activeTx.qty);
-            const newStock = activeTx.type === 'withdraw'
-                ? roundQty(currentStock - qty)
-                : roundQty(currentStock + qty);
-
             const shift = document.getElementById('shift-select').value;
             const now = Date.now();
             const dateStr = getTodayDateString(0);
 
+            if (activeTx.type === 'withdraw') {
+                // لا ينقص العدد ولا يسجل سحب فعلي إلا بعد موافقة محمود عماد
+                memoryState.pendingWithdraws = [
+                    {
+                        id: `req_${now}_${Math.random().toString(36).slice(2, 6)}`,
+                        itemId: item.id,
+                        itemName: item.name,
+                        category: item.category,
+                        unit: item.unit,
+                        qty,
+                        staffName,
+                        shift,
+                        note: activeTx.note,
+                        timestamp: now
+                    },
+                    ...(memoryState.pendingWithdraws || [])
+                ].slice(0, 200);
+
+                closeTransactionModal();
+                showToast(`تم إرسال طلب سحب ${formatNumber(qty)} ${escapeHtml(item.unit)} وبانتظار الموافقة`, 'info');
+                await saveAndSyncState();
+                return;
+            }
+
+            const newStock = roundQty(currentStock + qty);
             const memItem = memoryState.items.find(m => m.id === item.id);
             if (memItem) {
                 memItem.stock = newStock;
@@ -2127,7 +2107,7 @@
                 itemName: item.name,
                 category: item.category,
                 unit: item.unit,
-                type: activeTx.type,
+                type: 'add',
                 qty,
                 beforeStock: currentStock,
                 afterStock: newStock,
@@ -2140,36 +2120,8 @@
 
             memoryState.logs.unshift(logPayload);
 
-            let createdWithdrawAlert = null;
-            if (activeTx.type === 'withdraw') {
-                createdWithdrawAlert = {
-                    id: `alert_${now}_${Math.random().toString(36).slice(2, 6)}`,
-                    itemId: item.id,
-                    itemName: item.name,
-                    unit: item.unit,
-                    qty,
-                    afterStock: newStock,
-                    staffName,
-                    shift,
-                    timestamp: now,
-                    read: false
-                };
-                memoryState.withdrawAlerts = [createdWithdrawAlert, ...(memoryState.withdrawAlerts || [])].slice(0, 200);
-            }
-
             closeTransactionModal();
-            const actionWord = activeTx.type === 'withdraw' ? 'سحب' : 'إضافة';
-            showToast(`تم ${actionWord} ${formatNumber(qty)} ${escapeHtml(item.unit)} • المتبقي الآن: ${formatNumber(newStock)}`, 'success');
-
-            if (createdWithdrawAlert) {
-                playAlertBeep();
-                showToast(
-                    `تنبيه سحب: ${escapeHtml(staffName)} سحب ${formatNumber(qty)} ${escapeHtml(item.unit)} من (${escapeHtml(item.name)})`,
-                    'warning'
-                );
-                triggerOptionalWebhookSilent(createdWithdrawAlert);
-            }
-
+            showToast(`تم إضافة ${formatNumber(qty)} ${escapeHtml(item.unit)} • المتبقي الآن: ${formatNumber(newStock)}`, 'success');
             await saveAndSyncState();
         }
 
@@ -3204,8 +3156,7 @@
             const payload = JSON.stringify({
                 items: memoryState.items,
                 logs: memoryState.logs,
-                withdrawAlerts: memoryState.withdrawAlerts || [],
-                smsWebhookUrl: memoryState.smsWebhookUrl || '',
+                pendingWithdraws: memoryState.pendingWithdraws || [],
                 adminPin: memoryState.adminPin,
                 exportedAt: new Date().toISOString()
             }, null, 2);
@@ -3294,14 +3245,10 @@
             saveNewAdminPin,
             exportBackupJSON,
             importBackupJSON,
-            toggleAlertSound,
-            openWithdrawAlertsDrawer,
-            markAllWithdrawAlertsRead,
-            clearWithdrawAlerts,
-            saveAlertSettings
+            approveWithdrawRequest,
+            rejectWithdrawRequest
         });
 
-        updateAlertSoundButtonUi();
         loadStaffPreferences();
         setQuickDateRange('week');
         applyInMemorySnapshot();
