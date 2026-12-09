@@ -114,7 +114,7 @@
                                     <span id="sync-label">جاري الاتصال بالسحابة...</span>
                                 </span>
                             </h1>
-                            <p class="text-[11px] text-crimson-100/85 hidden sm:block">المتبقي = أول المدة + الإضافة - المصروف</p>
+                            <p class="text-[11px] text-crimson-100/85 hidden sm:block">المتبقي = الرصيد السابق + الإضافة - المصروف</p>
                         </div>
                     </div>
                 </div>
@@ -315,7 +315,7 @@
                 <div class="p-3 bg-crimson-50/70 border-b border-crimson-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h2 class="text-sm sm:text-base font-extrabold text-crimson-950">تقرير الجرد الأسبوعي (المتبقي = أول المدة + الإضافة - المصروف)</h2>
+                            <h2 class="text-sm sm:text-base font-extrabold text-crimson-950">تقرير الجرد الأسبوعي (الإضافة + المصروف + المتبقي)</h2>
                             <span id="low-coverage-summary-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
                                 تنبيه: <span id="low-coverage-count">0</span> مادة متبقيها أقل من صرفها
                             </span>
@@ -323,19 +323,18 @@
                         <p id="report-period-subtitle" class="text-[11px] text-slate-600 font-bold mt-0.5"></p>
                     </div>
                     <p class="text-[11px] text-crimson-700 font-bold no-print">
-                        <i class="fa-solid fa-hand-pointer ml-1"></i>اضغط على أي مادة لتعديل «أول المدة» أو مطابقة الجرد الفعلي
+                        <i class="fa-solid fa-hand-pointer ml-1"></i>اضغط على أي مادة لمطابقة المتبقي الفعلي
                     </p>
                 </div>
 
                 <div class="w-full">
                     <table class="w-full table-fixed text-right border-collapse">
                         <thead>
-                            <tr class="bg-slate-100 text-slate-800 text-[10px] sm:text-xs font-extrabold border-b border-slate-200">
-                                <th class="py-2.5 px-1.5 sm:px-3 w-[34%]">اسم المادة</th>
-                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[16%] bg-slate-200/60 text-slate-800">أول المدة</th>
-                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[16%] bg-blue-50/90 text-blue-900">الإضافة (+)</th>
-                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[17%] bg-crimson-50/90 text-crimson-900">المصروف (-)</th>
-                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[17%] bg-emerald-50/90 text-emerald-900">المتبقي</th>
+                            <tr class="bg-slate-100 text-slate-800 text-[11px] sm:text-xs font-extrabold border-b border-slate-200">
+                                <th class="py-2.5 px-1.5 sm:px-3 w-[43%]">اسم المادة</th>
+                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[19%] bg-blue-50/90 text-blue-900">الإضافة (+)</th>
+                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[19%] bg-crimson-50/90 text-crimson-900">المصروف (-)</th>
+                                <th class="py-2.5 px-0.5 sm:px-2 text-center w-[19%] bg-emerald-50/90 text-emerald-900">المتبقي</th>
                             </tr>
                         </thead>
                         <tbody id="period-report-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
@@ -351,7 +350,7 @@
                     <div>
                         <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-clock-rotate-left text-crimson-700"></i>
-                            <span>سجل الحركات اللحظي (السحب والإضافة وأول المدة والجرد)</span>
+                            <span>سجل الحركات اللحظي (السحب والإضافة والجرد)</span>
                         </h3>
                         <p class="text-[11px] text-slate-500 font-bold">مرتب زمنياً من الأحدث إلى الأقدم</p>
                     </div>
@@ -363,7 +362,6 @@
                             <option value="all">جميع الحركات</option>
                             <option value="withdraw">سحب (-)</option>
                             <option value="add">إضافة (+)</option>
-                            <option value="opening_set">أول المدة</option>
                             <option value="admin_adjust">تعديل / جرد</option>
                         </select>
                     </div>
@@ -504,7 +502,7 @@
                         <span class="w-10 h-10 rounded-xl bg-crimson-700 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-user-shield"></i></span>
                         <div>
                             <h2 class="text-sm sm:text-base font-extrabold text-crimson-950">صلاحيات المدير مفعلة</h2>
-                            <p class="text-[11px] text-crimson-800">ضبط «أول المدة» أو تعديل المتبقي، تصفير (0) الحركات الخاطئة، أو استعادة المواد</p>
+                            <p class="text-[11px] text-crimson-800">تعديل الوحدات (كيلو/قطعة/شدة/بطل/علبة)، تصفير الحركات الخاطئة، أو استعادة المواد</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
@@ -554,7 +552,7 @@
 
                 <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
                     <button type="button" onclick="switchAdminSubTab('stock')" id="admin-sub-btn-stock" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-crimson-700 text-white shadow-xs cursor-pointer">
-                        1. تعديل أول المدة / المتبقي
+                        1. تعديل الوحدات والمواد
                     </button>
                     <button type="button" onclick="switchAdminSubTab('logs')" id="admin-sub-btn-logs" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-700 hover:bg-slate-300 cursor-pointer">
                         2. تعديل / تصفير (0) حركة
@@ -587,10 +585,9 @@
                             <thead class="sticky top-0 bg-slate-100 z-10 shadow-xs">
                                 <tr class="text-slate-700 text-[11px] sm:text-xs font-extrabold border-b border-slate-200">
                                     <th class="p-2.5">المادة</th>
-                                    <th class="p-2.5 text-center">أول المدة</th>
+                                    <th class="p-2.5 text-center w-36">الوحدة</th>
                                     <th class="p-2.5 text-center">المتبقي الحالي</th>
-                                    <th class="p-2.5 text-center w-32">ضبط أول المدة</th>
-                                    <th class="p-2.5 text-center w-16">حذف</th>
+                                    <th class="p-2.5 text-center w-14">حذف</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-stock-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
@@ -665,7 +662,7 @@
             </div>
             <div class="p-5 space-y-4">
                 <div class="bg-crimson-50 border border-crimson-200 rounded-2xl p-3.5 text-xs font-bold text-crimson-950 space-y-1.5">
-                    <p>سيتم جعل <strong>أول المدة = 0</strong> و<strong>المتبقي = 0</strong> لكل المواد (الخلايط، الكواب، السيروبات، وكل المواد)، ومسح سجل الحركات وطلبات السحب المعلقة لتبدأ بإدخال الأرقام من جديد.</p>
+                    <p>سيتم جعل <strong>المتبقي = 0</strong> لكل المواد (الخلايط، الكواب، السيروبات، وكل المواد)، ومسح سجل الحركات وطلبات السحب المعلقة لتبدأ بإدخال الأرقام من جديد.</p>
                 </div>
 
                 <div>
@@ -803,7 +800,7 @@
         </div>
     </div>
 
-    <!-- النافذة المنبثقة 2: تعديل «أول المدة» / مطابقة الجرد الفعلي -->
+    <!-- النافذة المنبثقة 2: مطابقة الجرد الفعلي -->
     <div id="item-audit-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
             <div class="p-4 bg-crimson-800 text-white flex items-center justify-between">
@@ -817,16 +814,12 @@
             </div>
 
             <div class="p-5 space-y-4">
-                <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
-                        <span class="text-[11px] font-bold text-slate-500 block">أول المدة</span>
-                        <span id="audit-opening-val" class="text-base font-extrabold text-slate-900">0</span>
-                    </div>
-                    <div class="bg-blue-50 p-2.5 rounded-2xl border border-blue-200">
+                <div class="grid grid-cols-2 gap-2.5 text-center">
+                    <div class="bg-blue-50 p-3 rounded-2xl border border-blue-200">
                         <span class="text-[11px] font-bold text-blue-700 block">الإضافة (+)</span>
-                        <span id="audit-added-val" class="text-base font-extrabold text-blue-900">0</span>
+                        <span id="audit-added-val" class="text-base font-extrabold text-blue-900">+0</span>
                     </div>
-                    <div class="bg-crimson-50 p-2.5 rounded-2xl border border-crimson-200">
+                    <div class="bg-crimson-50 p-3 rounded-2xl border border-crimson-200">
                         <span class="text-[11px] font-bold text-crimson-700 block">المصروف (-)</span>
                         <span id="audit-logged-withdraw" class="text-base font-extrabold text-crimson-900">0</span>
                     </div>
@@ -835,23 +828,6 @@
                 <div class="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200 flex items-center justify-between text-xs font-extrabold">
                     <span class="text-slate-700">المتبقي الحالي:</span>
                     <span id="audit-current-stock" class="text-emerald-800 text-sm">0</span>
-                </div>
-
-                <div class="bg-amber-50/80 p-3.5 rounded-2xl border border-amber-200 space-y-2">
-                    <label class="block text-xs font-extrabold text-amber-950">
-                        تعيين / تعديل «أول المدة» للمادة:
-                    </label>
-                    <p class="text-[11px] text-amber-800 font-bold">
-                        مثال: إذا كان أول المدة 20 وسحبت 10 -> المصروف = 10 والمتبقي = 10. تعديل أول المدة يغيّر المتبقي بنفس الفرق فقط.
-                    </p>
-                    <div class="flex gap-2">
-                        <input type="text" inputmode="decimal" id="audit-opening-input" placeholder="أول المدة..."
-                            class="flex-1 px-3 py-2 bg-white border-2 border-amber-300 rounded-xl text-sm font-extrabold text-center focus:outline-none focus:border-crimson-600">
-                        <button type="button" onclick="applyOpeningFromAuditModal()"
-                            class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold rounded-xl transition cursor-pointer">
-                            تحديث أول المدة
-                        </button>
-                    </div>
                 </div>
 
                 <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
@@ -964,14 +940,15 @@
                         <label class="block text-xs font-extrabold text-slate-700 mb-1">الوحدة:</label>
                         <select id="new-item-unit" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-extrabold">
                             <option value="كيلو">كيلو</option>
-                            <option value="قطعة / باكيت">قطعة / باكيت</option>
                             <option value="قطعة">قطعة</option>
+                            <option value="شدة">شدة</option>
                             <option value="علبة">علبة</option>
                             <option value="بطل">بطل</option>
+                            <option value="قطعة / باكيت">قطعة / باكيت</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-1">أول المدة:</label>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">الرصيد الابتدائي:</label>
                         <input type="text" inputmode="decimal" id="new-item-stock" value="0"
                             class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-extrabold text-center">
                     </div>
@@ -1053,6 +1030,7 @@
         const ALLOWED_ADD_EMPLOYEES = ["علي خضير فرعين","محمود عماد"];
         const ADD_RESTRICTED_MESSAGE = "الإضافة فقط للمسؤولين المعتمدين";
         const APPROVER_NAME = "محمود عماد";
+        const UNIT_OPTIONS = ["كيلو", "قطعة", "شدة", "علبة", "بطل", "قطعة / باكيت"];
 
         const firebaseConfig = {
             apiKey: "AIzaSyAeLExYbkJ616KzIYlBklpZaR9hdKxkrYc",
@@ -1069,148 +1047,148 @@
         const storeDocRef = doc(db, CLOUD_DOC_PATH[0], CLOUD_DOC_PATH[1]);
 
         const INITIAL_136_ITEMS = [
-            { id: "item_001", name: "خليط المحلى", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_002", name: "خليط ايس جكليت - فل", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_003", name: "خليط ايس كوفي", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_004", name: "خليط بندق", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_005", name: "خليط بيضاء", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_006", name: "خليط جكليت", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_007", name: "خليط راشي", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_008", name: "خليط سحلب", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_009", name: "خليط شاي تفاح", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_010", name: "خليط شاي كرك", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_011", name: "خليط شاي كيوي", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_012", name: "شاي هيل فل", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_013", name: "خليط شاي ليمون نعناع", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_014", name: "حب هندي 10000 غرام (وسط)", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_015", name: "حب برازيلي 10000 غرام (وسط)", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_016", name: "خليط قهوة حب اسبرسو مختصة", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_017", name: "خليط فرنسية", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_018", name: "خليط فستق", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_019", name: "خليط فانيلا", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_020", name: "خليط نعناع", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_021", name: "خليط كراميل", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_022", name: "خليط كابتشينو", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_023", name: "خليط نستلة", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_024", name: "خليط كاكاو حليب", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_025", name: "خليط نسكافيه مصنع", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_026", name: "خليط هوت جكليت", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_027", name: "خليط نومي بصرة ساخن", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_028", name: "خليط موكاتشينو", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_029", name: "لب فستق عبيد بدون قشر", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_030", name: "لب فستق حلبي", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_031", name: "سكر وزن فل", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_032", name: "جوز هند مبروش", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_033", name: "شاي اخضر تيباك", category: "خلطات وبن ومواد أولية", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_034", name: "شاي احمد تيباك", category: "خلطات وبن ومواد أولية", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_035", name: "حب هيل", category: "خلطات وبن ومواد أولية", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_036", name: "دارسين باودر", category: "خلطات وبن ومواد أولية", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_037", name: "عجين كريب", category: "خلطات وبن ومواد أولية", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_038", name: "هيل مطحون", category: "خلطات وبن ومواد أولية", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_039", name: "ماتشا", category: "خلطات وبن ومواد أولية", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_040", name: "صوص كراميل", category: "خلطات وبن ومواد أولية", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_041", name: "فلتر كمكس", category: "خلطات وبن ومواد أولية", unit: "كيلو", openingBalance: 0, stock: 0 },
+            { id: "item_001", name: "خليط المحلى", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_002", name: "خليط ايس جكليت - فل", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_003", name: "خليط ايس كوفي", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_004", name: "خليط بندق", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_005", name: "خليط بيضاء", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_006", name: "خليط جكليت", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_007", name: "خليط راشي", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_008", name: "خليط سحلب", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_009", name: "خليط شاي تفاح", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_010", name: "خليط شاي كرك", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_011", name: "خليط شاي كيوي", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_012", name: "شاي هيل فل", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_013", name: "خليط شاي ليمون نعناع", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_014", name: "حب هندي 10000 غرام (وسط)", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_015", name: "حب برازيلي 10000 غرام (وسط)", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_016", name: "خليط قهوة حب اسبرسو مختصة", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_017", name: "خليط فرنسية", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_018", name: "خليط فستق", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_019", name: "خليط فانيلا", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_020", name: "خليط نعناع", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_021", name: "خليط كراميل", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_022", name: "خليط كابتشينو", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_023", name: "خليط نستلة", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_024", name: "خليط كاكاو حليب", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_025", name: "خليط نسكافيه مصنع", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_026", name: "خليط هوت جكليت", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_027", name: "خليط نومي بصرة ساخن", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_028", name: "خليط موكاتشينو", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_029", name: "لب فستق عبيد بدون قشر", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_030", name: "لب فستق حلبي", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_031", name: "سكر وزن فل", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_032", name: "جوز هند مبروش", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
+            { id: "item_033", name: "شاي اخضر تيباك", category: "خلطات وبن ومواد أولية", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_034", name: "شاي احمد تيباك", category: "خلطات وبن ومواد أولية", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_035", name: "حب هيل", category: "خلطات وبن ومواد أولية", unit: "قطعة", stock: 0 },
+            { id: "item_036", name: "دارسين باودر", category: "خلطات وبن ومواد أولية", unit: "قطعة", stock: 0 },
+            { id: "item_037", name: "عجين كريب", category: "خلطات وبن ومواد أولية", unit: "قطعة", stock: 0 },
+            { id: "item_038", name: "هيل مطحون", category: "خلطات وبن ومواد أولية", unit: "قطعة", stock: 0 },
+            { id: "item_039", name: "ماتشا", category: "خلطات وبن ومواد أولية", unit: "قطعة", stock: 0 },
+            { id: "item_040", name: "صوص كراميل", category: "خلطات وبن ومواد أولية", unit: "بطل", stock: 0 },
+            { id: "item_041", name: "فلتر كمكس", category: "خلطات وبن ومواد أولية", unit: "كيلو", stock: 0 },
 
-            { id: "item_042", name: "قهوة بالبندق 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_043", name: "قهوة فرنسية 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_044", name: "قهوة بالجكليت 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_045", name: "قهوة بالفانيلا 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_046", name: "قهوة تركية وسط بالهيل 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_047", name: "قهوة تركية سادة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_048", name: "قهوة شوكولاتة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_049", name: "قهوة فستق حلبي 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_050", name: "قهوة كراميل 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_051", name: "قهوة هيل ودارسين 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_052", name: "قهوة برازيلي بالهيل 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_053", name: "قهوة برازيلي سادة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_054", name: "سحلب سادة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_055", name: "كابتشينو 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_056", name: "هوت جكليت 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_057", name: "قهوة اسبريسو 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_058", name: "قهوة نعناع 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", openingBalance: 0, stock: 0 },
+            { id: "item_042", name: "قهوة بالبندق 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_043", name: "قهوة فرنسية 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_044", name: "قهوة بالجكليت 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_045", name: "قهوة بالفانيلا 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_046", name: "قهوة تركية وسط بالهيل 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_047", name: "قهوة تركية سادة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_048", name: "قهوة شوكولاتة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_049", name: "قهوة فستق حلبي 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_050", name: "قهوة كراميل 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_051", name: "قهوة هيل ودارسين 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_052", name: "قهوة برازيلي بالهيل 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_053", name: "قهوة برازيلي سادة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_054", name: "سحلب سادة 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_055", name: "كابتشينو 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_056", name: "هوت جكليت 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_057", name: "قهوة اسبريسو 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
+            { id: "item_058", name: "قهوة نعناع 225 غرام*20", category: "قهوة معبأة (علب 225غ)", unit: "علبة", stock: 0 },
 
-            { id: "item_059", name: "مكسرات", category: "مكسرات ومستلزمات كاشير", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_060", name: "مكسرات حجم كبير", category: "مكسرات ومستلزمات كاشير", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_061", name: "ماربل بالتمر", category: "مكسرات ومستلزمات كاشير", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_062", name: "دراجية بالراشي", category: "مكسرات ومستلزمات كاشير", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_063", name: "رول طباعة للكاشير", category: "مكسرات ومستلزمات كاشير", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_064", name: "سلفون حراري كبس", category: "مكسرات ومستلزمات كاشير", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_065", name: "ورق رول ايصال حراري", category: "مكسرات ومستلزمات كاشير", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
+            { id: "item_059", name: "مكسرات", category: "مكسرات ومستلزمات كاشير", unit: "علبة", stock: 0 },
+            { id: "item_060", name: "مكسرات حجم كبير", category: "مكسرات ومستلزمات كاشير", unit: "علبة", stock: 0 },
+            { id: "item_061", name: "ماربل بالتمر", category: "مكسرات ومستلزمات كاشير", unit: "علبة", stock: 0 },
+            { id: "item_062", name: "دراجية بالراشي", category: "مكسرات ومستلزمات كاشير", unit: "علبة", stock: 0 },
+            { id: "item_063", name: "رول طباعة للكاشير", category: "مكسرات ومستلزمات كاشير", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_064", name: "سلفون حراري كبس", category: "مكسرات ومستلزمات كاشير", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_065", name: "ورق رول ايصال حراري", category: "مكسرات ومستلزمات كاشير", unit: "قطعة / باكيت", stock: 0 },
 
-            { id: "item_066", name: "سموذي منكا", category: "سموذي", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_067", name: "سموذي فرولة", category: "سموذي", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_068", name: "سموذي ريد بريس(فواكه حمراء)", category: "سموذي", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_069", name: "سموذي رمان", category: "سموذي", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_070", name: "سموذي توت ازرق", category: "سموذي", unit: "بطل", openingBalance: 0, stock: 0 },
+            { id: "item_066", name: "سموذي منكا", category: "سموذي", unit: "بطل", stock: 0 },
+            { id: "item_067", name: "سموذي فرولة", category: "سموذي", unit: "بطل", stock: 0 },
+            { id: "item_068", name: "سموذي ريد بريس(فواكه حمراء)", category: "سموذي", unit: "بطل", stock: 0 },
+            { id: "item_069", name: "سموذي رمان", category: "سموذي", unit: "بطل", stock: 0 },
+            { id: "item_070", name: "سموذي توت ازرق", category: "سموذي", unit: "بطل", stock: 0 },
 
-            { id: "item_071", name: "سيروب كراميل", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_072", name: "سيروب بندق", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_073", name: "سيروب كوكيز", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_074", name: "سيروب فانيلا", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_075", name: "سيروب منكا", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_076", name: "سيروب خوخ (دراق)", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_077", name: "سيروب فرولة", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_078", name: "سيروب نعناع", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_079", name: "سيروب باشن فروت", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_080", name: "سيروب بلو blue curacao", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_081", name: "سيروب علكة bubble gum", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_082", name: "اسكنجبيل تكسا (اسكنجبين)", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_083", name: "سيروب رمان نادر", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_084", name: "سيروب جوز هند", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_085", name: "سيروب نارنج مركز", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_086", name: "سيروب لافندر", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_087", name: "سيروب نومي بصرة", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_088", name: "بخاخ كريب زيتي", category: "سيروبات ومنكهات", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_089", name: "طلقات مسدس كريمة", category: "سيروبات ومنكهات", unit: "قطعة", openingBalance: 0, stock: 0 },
+            { id: "item_071", name: "سيروب كراميل", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_072", name: "سيروب بندق", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_073", name: "سيروب كوكيز", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_074", name: "سيروب فانيلا", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_075", name: "سيروب منكا", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_076", name: "سيروب خوخ (دراق)", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_077", name: "سيروب فرولة", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_078", name: "سيروب نعناع", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_079", name: "سيروب باشن فروت", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_080", name: "سيروب بلو blue curacao", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_081", name: "سيروب علكة bubble gum", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_082", name: "اسكنجبيل تكسا (اسكنجبين)", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_083", name: "سيروب رمان نادر", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_084", name: "سيروب جوز هند", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_085", name: "سيروب نارنج مركز", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_086", name: "سيروب لافندر", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_087", name: "سيروب نومي بصرة", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_088", name: "بخاخ كريب زيتي", category: "سيروبات ومنكهات", unit: "بطل", stock: 0 },
+            { id: "item_089", name: "طلقات مسدس كريمة", category: "سيروبات ومنكهات", unit: "قطعة", stock: 0 },
 
-            { id: "item_090", name: "سطل شوكولا ابيض بالكيلو", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_091", name: "سطل شوكولا بالبندق بالكيلو", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_092", name: "سطل شوكولا دارك بالكيلو", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_093", name: "نوتلا", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_094", name: "حليب محلى * 48", category: "شوكولاتة وألبان ومواد كريب", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_095", name: "سطل زبدة لوتس", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_096", name: "بسكت اوريو", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_097", name: "بسكت لوتس", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_098", name: "كندر", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_099", name: "سنيكرز", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_100", name: "كبوس ايس كريم", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_101", name: "حليب شوفان", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_102", name: "حليب لوز", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_103", name: "حليب خالي اللاكتوز", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_104", name: "حليب كامل الدسم", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_105", name: "جبن انكور", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_106", name: "مربى فرولة", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_107", name: "نستلة لؤي", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_108", name: "زعتر", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_109", name: "صودا ليمون", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_110", name: "تايكربطل", category: "شوكولاتة وألبان ومواد كريب", unit: "بطل", openingBalance: 0, stock: 0 },
-            { id: "item_111", name: "طحين صفر داس", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", openingBalance: 0, stock: 0 },
+            { id: "item_090", name: "سطل شوكولا ابيض بالكيلو", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", stock: 0 },
+            { id: "item_091", name: "سطل شوكولا بالبندق بالكيلو", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", stock: 0 },
+            { id: "item_092", name: "سطل شوكولا دارك بالكيلو", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", stock: 0 },
+            { id: "item_093", name: "نوتلا", category: "شوكولاتة وألبان ومواد كريب", unit: "كيلو", stock: 0 },
+            { id: "item_094", name: "حليب محلى * 48", category: "شوكولاتة وألبان ومواد كريب", unit: "علبة", stock: 0 },
+            { id: "item_095", name: "سطل زبدة لوتس", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_096", name: "بسكت اوريو", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_097", name: "بسكت لوتس", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_098", name: "كندر", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_099", name: "سنيكرز", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_100", name: "كبوس ايس كريم", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_101", name: "حليب شوفان", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_102", name: "حليب لوز", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_103", name: "حليب خالي اللاكتوز", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_104", name: "حليب كامل الدسم", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_105", name: "جبن انكور", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_106", name: "مربى فرولة", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_107", name: "نستلة لؤي", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_108", name: "زعتر", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_109", name: "صودا ليمون", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
+            { id: "item_110", name: "تايكربطل", category: "شوكولاتة وألبان ومواد كريب", unit: "بطل", stock: 0 },
+            { id: "item_111", name: "طحين صفر داس", category: "شوكولاتة وألبان ومواد كريب", unit: "قطعة", stock: 0 },
 
-            { id: "item_112", name: "حراكة خشبية", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_113", name: "حمالة ثنائية مطبوعة", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_114", name: "حمالة رباعية مطبوعة", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_115", name: "سلاش 12 اونز (14 اونز) (كلاص للبارد)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_116", name: "كلاص سلاش كبير 16اونز (بارد)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_117", name: "سيت طعام اسود(جطل+سكين)", category: "تغليف وسفري وأكواب", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_118", name: "علاكة ورقية لوكو صغير", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_119", name: "علاكة ورقية لوكو كبير", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_120", name: "علبة ايس كريم 500 سي سي لوكو(كلاص ايس كريم وسط)", category: "تغليف وسفري وأكواب", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_121", name: "علبة كريب مطبوعة(حمالة كريب)", category: "تغليف وسفري وأكواب", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_122", name: "علب معجنات مربع كبير شباك(بوكس كيك)", category: "تغليف وسفري وأكواب", unit: "علبة", openingBalance: 0, stock: 0 },
-            { id: "item_123", name: "قدح سلطة فواكه (سفري فواكه)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_124", name: "كصب لوكو حجم كبير (قصبات بارد)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_125", name: "كصب لوكو حجم صغير", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_126", name: "كلاص قهوة سفري 12 اونز (كبير حار)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_127", name: "كلاص قهوة سفري 4 اونز (صغير حار)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_128", name: "كلاص قهوة سفري 8 اونز لوكو (وسط حار)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_129", name: "كيس نايلون خبط كيلو 24*40", category: "تغليف وسفري وأكواب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_130", name: "ملاعق سحلب بالوزن", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", openingBalance: 0, stock: 0 },
-            { id: "item_131", name: "منيو اطفال", category: "تغليف وسفري وأكواب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_132", name: "منيو عام-عربي", category: "تغليف وسفري وأكواب", unit: "قطعة", openingBalance: 0, stock: 0 },
-            { id: "item_133", name: "كيس تعبئة 1/4 كيلو بدون فالف", category: "تغليف وسفري وأكواب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_134", name: "كيس تعبئة كيلو بدون فالف", category: "تغليف وسفري وأكواب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_135", name: "كيس تعبئة 1/2 كيلو بدون فالف", category: "تغليف وسفري وأكواب", unit: "كيلو", openingBalance: 0, stock: 0 },
-            { id: "item_136", name: "كيس كرواسون ورقي-كيلو الجديد", category: "تغليف وسفري وأكواب", unit: "كيلو", openingBalance: 0, stock: 0 }
+            { id: "item_112", name: "حراكة خشبية", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_113", name: "حمالة ثنائية مطبوعة", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_114", name: "حمالة رباعية مطبوعة", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_115", name: "سلاش 12 اونز (14 اونز) (كلاص للبارد)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_116", name: "كلاص سلاش كبير 16اونز (بارد)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_117", name: "سيت طعام اسود(جطل+سكين)", category: "تغليف وسفري وأكواب", unit: "علبة", stock: 0 },
+            { id: "item_118", name: "علاكة ورقية لوكو صغير", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_119", name: "علاكة ورقية لوكو كبير", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_120", name: "علبة ايس كريم 500 سي سي لوكو(كلاص ايس كريم وسط)", category: "تغليف وسفري وأكواب", unit: "علبة", stock: 0 },
+            { id: "item_121", name: "علبة كريب مطبوعة(حمالة كريب)", category: "تغليف وسفري وأكواب", unit: "علبة", stock: 0 },
+            { id: "item_122", name: "علب معجنات مربع كبير شباك(بوكس كيك)", category: "تغليف وسفري وأكواب", unit: "علبة", stock: 0 },
+            { id: "item_123", name: "قدح سلطة فواكه (سفري فواكه)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_124", name: "كصب لوكو حجم كبير (قصبات بارد)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_125", name: "كصب لوكو حجم صغير", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_126", name: "كلاص قهوة سفري 12 اونز (كبير حار)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_127", name: "كلاص قهوة سفري 4 اونز (صغير حار)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_128", name: "كلاص قهوة سفري 8 اونز لوكو (وسط حار)", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_129", name: "كيس نايلون خبط كيلو 24*40", category: "تغليف وسفري وأكواب", unit: "كيلو", stock: 0 },
+            { id: "item_130", name: "ملاعق سحلب بالوزن", category: "تغليف وسفري وأكواب", unit: "قطعة / باكيت", stock: 0 },
+            { id: "item_131", name: "منيو اطفال", category: "تغليف وسفري وأكواب", unit: "قطعة", stock: 0 },
+            { id: "item_132", name: "منيو عام-عربي", category: "تغليف وسفري وأكواب", unit: "قطعة", stock: 0 },
+            { id: "item_133", name: "كيس تعبئة 1/4 كيلو بدون فالف", category: "تغليف وسفري وأكواب", unit: "كيلو", stock: 0 },
+            { id: "item_134", name: "كيس تعبئة كيلو بدون فالف", category: "تغليف وسفري وأكواب", unit: "كيلو", stock: 0 },
+            { id: "item_135", name: "كيس تعبئة 1/2 كيلو بدون فالف", category: "تغليف وسفري وأكواب", unit: "كيلو", stock: 0 },
+            { id: "item_136", name: "كيس كرواسون ورقي-كيلو الجديد", category: "تغليف وسفري وأكواب", unit: "كيلو", stock: 0 }
         ];
 
         function escapeHtml(value) {
@@ -1220,6 +1198,12 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function buildUnitSelectOptions(selectedUnit) {
+            const current = String(selectedUnit || 'كيلو').trim();
+            const opts = UNIT_OPTIONS.includes(current) ? UNIT_OPTIONS : [current, ...UNIT_OPTIONS];
+            return opts.map(u => `<option value="${escapeHtml(u)}" ${u === current ? 'selected' : ''}>${escapeHtml(u)}</option>`).join('');
         }
 
         function normalizeDigits(str) {
@@ -1350,7 +1334,6 @@
             return {
                 items: INITIAL_136_ITEMS.map((item, idx) => ({
                     ...item,
-                    openingBalance: roundQty(item.openingBalance || 0),
                     stock: roundQty(item.stock || 0),
                     deleted: false,
                     orderIndex: idx + 1
@@ -1368,7 +1351,6 @@
             return {
                 items: raw.items.map((it, idx) => ({
                     ...it,
-                    openingBalance: roundQty(it.openingBalance !== undefined ? it.openingBalance : (it.stock || 0)),
                     stock: roundQty(it.stock !== undefined ? it.stock : 0),
                     deleted: Boolean(it.deleted),
                     orderIndex: it.orderIndex || (idx + 1)
@@ -1510,7 +1492,6 @@
 
             memoryState.items = memoryState.items.map(item => ({
                 ...item,
-                openingBalance: 0,
                 stock: 0
             }));
             memoryState.logs = [];
@@ -1533,20 +1514,11 @@
                 if (log.type === 'withdraw') totalWithdrawn = roundQty(totalWithdrawn + q);
             });
 
-            const openingBalance = roundQty(item.openingBalance !== undefined ? item.openingBalance : item.stock);
-            const remaining = roundQty(item.stock !== undefined ? item.stock : (openingBalance + totalAdded - totalWithdrawn));
-            const expectedFromMovements = roundQty(openingBalance + totalAdded - totalWithdrawn);
-            const hasManualAdjust = itemLogs.some(l => l.type === 'admin_adjust' || l.type === 'opening_set');
-            const spent = hasManualAdjust
-                ? Math.max(0, roundQty(openingBalance + totalAdded - remaining))
-                : (totalWithdrawn > 0 ? totalWithdrawn : Math.max(0, roundQty(openingBalance + totalAdded - remaining)));
-
+            const remaining = roundQty(item.stock !== undefined ? item.stock : 0);
             return {
-                openingBalance,
                 added: totalAdded,
-                spent,
-                remaining,
-                expectedFromMovements
+                spent: totalWithdrawn,
+                remaining
             };
         }
 
@@ -1573,11 +1545,12 @@
             listEl.innerHTML = pendingWithdrawsList.map(req => {
                 const liveItem = itemsList.find(i => i.id === req.itemId);
                 const liveStock = liveItem ? roundQty(liveItem.stock || 0) : 0;
+                const liveUnit = liveItem ? liveItem.unit : req.unit;
                 return `
                     <div class="bg-white border border-amber-200 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                         <div class="space-y-0.5">
                             <div class="font-extrabold text-slate-900">
-                                ${escapeHtml(req.itemName)} — <span class="text-crimson-700">${formatNumber(req.qty)} ${escapeHtml(req.unit)}</span>
+                                ${escapeHtml(req.itemName)} — <span class="text-crimson-700">${formatNumber(req.qty)} ${escapeHtml(liveUnit)}</span>
                             </div>
                             <div class="text-[11px] font-bold text-slate-600">
                                 طلب بواسطة: <span class="text-slate-900">${escapeHtml(req.staffName)}</span> (${escapeHtml(req.shift || '')}) • المتبقي الحالي: <span class="text-emerald-800">${formatNumber(liveStock)}</span> • ${formatDateTimeArabic(req.timestamp)}
@@ -1965,7 +1938,7 @@
 
                         <div class="space-y-2.5 pt-2 border-t border-slate-100">
                             <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
-                                <span>أول المدة: <strong class="text-slate-800">${formatNumber(summary.openingBalance)}</strong></span>
+                                <span>الإضافة: <strong class="text-blue-700">+${formatNumber(summary.added)}</strong></span>
                                 <span>المصروف: <strong class="text-crimson-700">${formatNumber(summary.spent)}</strong></span>
                             </div>
 
@@ -2264,7 +2237,7 @@
             const endTs = new Date(`${endDateStr}T23:59:59.999`).getTime();
 
             document.getElementById('report-period-subtitle').textContent =
-                `الفترة: من ${startDateStr} إلى ${endDateStr} • المتبقي = أول المدة + الإضافة - المصروف`;
+                `الفترة: من ${startDateStr} إلى ${endDateStr}`;
 
             const allComputedForFilter = itemsList
                 .filter(item => catFilter === 'all' || item.category === catFilter)
@@ -2286,7 +2259,7 @@
                         if (ts > endTs) {
                             if (log.type === 'add') afterEndDelta = roundQty(afterEndDelta + q);
                             else if (log.type === 'withdraw') afterEndDelta = roundQty(afterEndDelta - q);
-                            else if (log.type === 'admin_adjust' || log.type === 'opening_set') afterEndDelta = roundQty(afterEndDelta + delta);
+                            else if (log.type === 'admin_adjust') afterEndDelta = roundQty(afterEndDelta + delta);
                         } else if (ts >= startTs && ts <= endTs) {
                             if (log.type === 'add') periodAdded = roundQty(periodAdded + q);
                             else if (log.type === 'withdraw') periodWithdrawn = roundQty(periodWithdrawn + q);
@@ -2295,18 +2268,13 @@
                     });
 
                     const closingStock = roundQty(currentStock - afterEndDelta);
-                    const openingStock = Math.max(0, roundQty(closingStock - periodAdded + periodWithdrawn - periodAdjustDelta));
-
-                    const netConsumed = periodAdjustDelta !== 0
-                        ? Math.max(0, roundQty(openingStock + periodAdded - closingStock))
-                        : periodWithdrawn;
+                    const netConsumed = periodWithdrawn;
                     const remainingDisplay = closingStock;
                     const isBelowConsumption = netConsumed > 0 && remainingDisplay < netConsumed;
 
                     return {
                         index: idx + 1,
                         item,
-                        openingStock,
                         periodAdded,
                         netConsumed,
                         currentStock: remainingDisplay,
@@ -2342,7 +2310,7 @@
 
             const tbody = document.getElementById('period-report-tbody');
             if (computedReportRows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-500 font-bold">لا توجد بيانات مطابقة للفترة المحددة</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-slate-500 font-bold">لا توجد بيانات مطابقة للفترة المحددة</td></tr>`;
                 return;
             }
 
@@ -2357,9 +2325,6 @@
                     <td class="py-2.5 px-1.5 sm:px-3">
                         <div class="font-extrabold text-slate-900 text-[11px] sm:text-sm leading-snug break-words">${escapeHtml(r.item.name)}</div>
                         <div class="text-[9px] sm:text-[10px] font-bold mt-0.5">${coverageTag}</div>
-                    </td>
-                    <td class="py-2.5 px-0.5 sm:px-2 text-center bg-slate-50/80">
-                        <span class="text-[11px] sm:text-sm font-extrabold text-slate-800">${formatNumber(r.openingStock)}</span>
                     </td>
                     <td class="py-2.5 px-0.5 sm:px-2 text-center bg-blue-50/35">
                         <span class="text-[11px] sm:text-sm font-extrabold ${r.periodAdded > 0 ? 'text-blue-700' : 'text-slate-400'}">
@@ -2388,12 +2353,9 @@
 
             document.getElementById('audit-item-cat').textContent = row.item.category;
             document.getElementById('audit-item-name').textContent = row.item.name;
-            document.getElementById('audit-opening-val').textContent = `${formatNumber(row.openingStock)}`;
             document.getElementById('audit-added-val').textContent = `+${formatNumber(row.periodAdded)}`;
             document.getElementById('audit-logged-withdraw').textContent = `${formatNumber(row.netConsumed)}`;
             document.getElementById('audit-current-stock').textContent = `${formatNumber(row.item.stock)} ${row.item.unit}`;
-
-            document.getElementById('audit-opening-input').value = row.openingStock;
             document.getElementById('audit-physical-input').value = roundQty(row.item.stock || 0);
 
             const pinWrapper = document.getElementById('audit-pin-wrapper');
@@ -2429,63 +2391,6 @@
             try { sessionStorage.setItem('cafe_admin_unlocked', 'true'); } catch (_) {}
             syncAdminUiState();
             return true;
-        }
-
-        async function applyOpeningFromAuditModal() {
-            if (!auditingItemId) return;
-            if (!checkAuditPinOrUnlock()) return;
-
-            const newOpening = parseCleanNumber(document.getElementById('audit-opening-input').value);
-            if (isNaN(newOpening) || newOpening < 0) {
-                showToast("يرجى إدخال قيمة صحيحة لأول المدة (0 أو أكبر)", "warning");
-                return;
-            }
-
-            const memItem = memoryState.items.find(m => m.id === auditingItemId);
-            const row = computedReportRows.find(r => r.item.id === auditingItemId);
-            if (!memItem || !row) return;
-
-            const displayedOpening = roundQty(row.openingStock);
-            const cleanOpening = roundQty(newOpening);
-            const shift = roundQty(cleanOpening - displayedOpening);
-
-            if (shift === 0) {
-                closeItemAuditModal();
-                showToast("أول المدة نفس القيمة الحالية", "info");
-                return;
-            }
-
-            const oldRemaining = roundQty(memItem.stock || 0);
-            const newRemaining = Math.max(0, roundQty(oldRemaining + shift));
-            const oldBase = roundQty(memItem.openingBalance || 0);
-
-            memItem.openingBalance = Math.max(0, roundQty(oldBase + shift));
-            memItem.stock = newRemaining;
-
-            const staffName = document.getElementById('staff-name-input').value.trim() || 'المدير';
-            const shiftName = document.getElementById('shift-select').value;
-            const now = Date.now();
-
-            memoryState.logs.unshift({
-                id: `log_${now}_${Math.random().toString(36).slice(2, 6)}`,
-                itemId: memItem.id,
-                itemName: memItem.name,
-                category: memItem.category,
-                unit: memItem.unit,
-                type: 'opening_set',
-                qty: cleanOpening,
-                beforeStock: oldRemaining,
-                afterStock: newRemaining,
-                staffName,
-                shift: shiftName,
-                note: `تعيين أول المدة من ${formatNumber(displayedOpening)} إلى ${formatNumber(cleanOpening)}`,
-                timestamp: now,
-                dateStr: getTodayDateString(0)
-            });
-
-            closeItemAuditModal();
-            showToast(`تم تحديث أول المدة إلى ${formatNumber(cleanOpening)} والمتبقي إلى ${formatNumber(newRemaining)}`, "success");
-            await saveAndSyncState();
         }
 
         async function applyPhysicalAudit() {
@@ -2547,14 +2452,13 @@
 
             let csv = "\uFEFF";
             csv += `${csvCell(`تقرير جرد المخزن من ${startDateStr} الى ${endDateStr}`)}\n`;
-            csv += `"اسم المادة","القسم","الوحدة","اول المدة","الاضافة (+)","المصروف (-)","المتبقي"\n`;
+            csv += `"اسم المادة","القسم","الوحدة","الاضافة (+)","المصروف (-)","المتبقي"\n`;
 
             computedReportRows.forEach(r => {
                 csv += [
                     csvCell(r.item.name),
                     csvCell(r.item.category),
                     csvCell(r.item.unit),
-                    csvCell(formatNumber(r.openingStock)),
                     csvCell(formatNumber(r.periodAdded)),
                     csvCell(formatNumber(r.netConsumed)),
                     csvCell(formatNumber(r.currentStock))
@@ -2586,7 +2490,6 @@
             const rowsHtml = computedReportRows.map(r => `
                 <tr class="border-b border-slate-200">
                     <td class="py-2 px-2 font-bold text-slate-900">${escapeHtml(r.item.name)} <span class="text-[10px] text-slate-500">(${escapeHtml(r.item.unit)})</span></td>
-                    <td class="py-2 px-2 text-center font-bold">${formatNumber(r.openingStock)}</td>
                     <td class="py-2 px-2 text-center font-bold text-blue-700">+${formatNumber(r.periodAdded)}</td>
                     <td class="py-2 px-2 text-center font-bold text-crimson-700">${formatNumber(r.netConsumed)}</td>
                     <td class="py-2 px-2 text-center font-extrabold text-emerald-700">${formatNumber(r.currentStock)}</td>
@@ -2602,7 +2505,6 @@
                     <thead>
                         <tr class="bg-slate-100 text-slate-800 font-extrabold border-b border-slate-300">
                             <th class="py-2 px-2">المادة</th>
-                            <th class="py-2 px-2 text-center">أول المدة</th>
                             <th class="py-2 px-2 text-center">الإضافة (+)</th>
                             <th class="py-2 px-2 text-center">المصروف (-)</th>
                             <th class="py-2 px-2 text-center">المتبقي</th>
@@ -2639,7 +2541,7 @@
                 `تقرير الجرد (${startDateStr} إلى ${endDateStr})`,
                 '----------------------------------------',
                 ...computedReportRows.map(r =>
-                    `${r.item.name} | أول المدة: ${formatNumber(r.openingStock)} | إضافة: +${formatNumber(r.periodAdded)} | مصروف: ${formatNumber(r.netConsumed)} | متبقي: ${formatNumber(r.currentStock)}`
+                    `${r.item.name} (${r.item.unit}) | إضافة: +${formatNumber(r.periodAdded)} | مصروف: ${formatNumber(r.netConsumed)} | متبقي: ${formatNumber(r.currentStock)}`
                 )
             ];
             const ta = document.createElement('textarea');
@@ -2683,9 +2585,6 @@
                 } else if (log.type === 'add') {
                     badge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">إضافة (+)</span>`;
                     qtyDisplay = `<span class="text-emerald-700 font-extrabold">+${formatNumber(log.qty)}</span>`;
-                } else if (log.type === 'opening_set') {
-                    badge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900">أول المدة</span>`;
-                    qtyDisplay = `<span class="text-amber-900 font-extrabold">${formatNumber(log.qty)}</span>`;
                 } else {
                     badge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-200 text-slate-800">تعديل / جرد</span>`;
                     qtyDisplay = `<span class="text-slate-800 font-extrabold">${formatNumber(log.beforeStock)}←${formatNumber(log.afterStock)}</span>`;
@@ -2869,14 +2768,15 @@
                 <tr class="hover:bg-slate-50" data-item-id="${item.id}">
                     <td class="p-2.5">
                         <div class="font-extrabold text-slate-900">${escapeHtml(item.name)}</div>
-                        <div class="text-[10px] text-slate-400">${escapeHtml(item.unit)}</div>
+                        <div class="text-[10px] text-slate-400">${escapeHtml(item.category)}</div>
                     </td>
-                    <td class="p-2.5 text-center font-extrabold text-slate-700">${formatNumber(s.openingBalance)}</td>
-                    <td class="p-2.5 text-center font-extrabold text-emerald-700">${formatNumber(s.remaining)}</td>
                     <td class="p-2.5 text-center">
-                        <input type="text" inputmode="decimal" value="${s.openingBalance}" data-orig-opening="${s.openingBalance}"
-                            class="admin-opening-input w-24 px-2 py-1.5 text-center font-extrabold bg-amber-50/70 border border-amber-300 rounded-xl focus:outline-none focus:border-crimson-700">
+                        <select data-orig-unit="${escapeHtml(item.unit)}"
+                            class="admin-unit-select w-32 px-2 py-1.5 text-center text-xs font-extrabold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-crimson-700 cursor-pointer">
+                            ${buildUnitSelectOptions(item.unit)}
+                        </select>
                     </td>
+                    <td class="p-2.5 text-center font-extrabold text-emerald-700">${formatNumber(s.remaining)}</td>
                     <td class="p-2.5 text-center">
                         <button type="button" onclick="openDeleteConfirmModal('${item.id}')" title="حذف المادة"
                             class="p-2 text-crimson-600 hover:bg-crimson-100 rounded-xl transition cursor-pointer">
@@ -2900,49 +2800,42 @@
 
             rows.forEach(tr => {
                 const itemId = tr.getAttribute('data-item-id');
-                const openingInput = tr.querySelector('.admin-opening-input');
+                const unitSelect = tr.querySelector('.admin-unit-select');
+                const origUnit = unitSelect ? unitSelect.getAttribute('data-orig-unit') : '';
+                const newUnit = unitSelect ? unitSelect.value : origUnit;
 
-                const origOpening = roundQty(parseCleanNumber(openingInput.getAttribute('data-orig-opening')) || 0);
-                const newOpening = parseCleanNumber(openingInput.value);
-
-                if (!isNaN(newOpening) && newOpening >= 0 && roundQty(newOpening) !== origOpening) {
+                if (Boolean(newUnit) && newUnit !== origUnit) {
                     const memItem = memoryState.items.find(m => m.id === itemId);
                     if (memItem) {
-                        const cleanOpening = roundQty(newOpening);
-                        const shiftDelta = roundQty(cleanOpening - origOpening);
-                        const oldRemaining = roundQty(memItem.stock || 0);
-                        const newRemaining = Math.max(0, roundQty(oldRemaining + shiftDelta));
-
-                        memItem.openingBalance = cleanOpening;
-                        memItem.stock = newRemaining;
-                        changedCount++;
-
+                        memItem.unit = newUnit;
+                        const currentRem = roundQty(memItem.stock || 0);
                         memoryState.logs.unshift({
-                            id: `log_${now}_${memItem.id}`,
+                            id: `log_${now}_${memItem.id}_u`,
                             itemId: memItem.id,
                             itemName: memItem.name,
                             category: memItem.category,
                             unit: memItem.unit,
-                            type: 'opening_set',
-                            qty: cleanOpening,
-                            beforeStock: oldRemaining,
-                            afterStock: newRemaining,
+                            type: 'admin_adjust',
+                            qty: 0,
+                            beforeStock: currentRem,
+                            afterStock: currentRem,
                             staffName,
                             shift,
-                            note: `تحديث أول المدة من ${formatNumber(origOpening)} إلى ${formatNumber(cleanOpening)}`,
+                            note: `تغيير الوحدة من (${origUnit}) إلى (${newUnit})`,
                             timestamp: now,
                             dateStr
                         });
+                        changedCount++;
                     }
                 }
             });
 
             if (changedCount === 0) {
-                showToast("لم تقم بتغيير أي رقم", "info");
+                showToast("لم تقم بتغيير أي وحدة", "info");
                 return;
             }
 
-            showToast(`تم حفظ وتحديث أول المدة والمتبقي لـ ${changedCount} مادة!`, "success");
+            showToast(`تم حفظ تحديث الوحدات لـ ${changedCount} مادة!`, "success");
             await saveAndSyncState();
         }
 
@@ -3094,7 +2987,6 @@
                 if (!existing) {
                     memoryState.items.push({
                         ...base,
-                        openingBalance: roundQty(base.openingBalance || 0),
                         stock: roundQty(base.stock || 0),
                         deleted: false,
                         orderIndex: base.orderIndex || (idx + 1)
@@ -3172,28 +3064,29 @@
                 name,
                 category,
                 unit,
-                openingBalance: cleanStock,
                 stock: cleanStock,
                 deleted: false,
                 orderIndex: memoryState.items.length + 1
             });
 
-            memoryState.logs.unshift({
-                id: `log_${now}_${Math.random().toString(36).slice(2, 6)}`,
-                itemId: newId,
-                itemName: name,
-                category,
-                unit,
-                type: 'opening_set',
-                qty: cleanStock,
-                beforeStock: 0,
-                afterStock: cleanStock,
-                staffName: document.getElementById('staff-name-input').value.trim() || 'المدير',
-                shift: document.getElementById('shift-select').value,
-                note: 'إضافة مادة جديدة للمخزن',
-                timestamp: now,
-                dateStr: getTodayDateString(0)
-            });
+            if (cleanStock > 0) {
+                memoryState.logs.unshift({
+                    id: `log_${now}_${Math.random().toString(36).slice(2, 6)}`,
+                    itemId: newId,
+                    itemName: name,
+                    category,
+                    unit,
+                    type: 'add',
+                    qty: cleanStock,
+                    beforeStock: 0,
+                    afterStock: cleanStock,
+                    staffName: document.getElementById('staff-name-input').value.trim() || 'المدير',
+                    shift: document.getElementById('shift-select').value,
+                    note: 'إضافة مادة جديدة للمخزن',
+                    timestamp: now,
+                    dateStr: getTodayDateString(0)
+                });
+            }
 
             closeAddNewItemModal();
             showToast(`تمت إضافة المادة (${escapeHtml(name)}) بنجاح!`, "success");
@@ -3293,7 +3186,6 @@
             setReportSort,
             openItemAuditModal,
             closeItemAuditModal,
-            applyOpeningFromAuditModal,
             applyPhysicalAudit,
             exportReportCSV,
             triggerPrintReport,
